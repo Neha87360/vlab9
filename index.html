@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breakdown Testing of Transformer Oil Using a Virtual Sphere Gap | Virtual Labs</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/hv-warning.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Header matching IIT Virtual Labs UI -->
+  <header class="vl-header">
+    <div class="vl-header-left">
+      <button id="sidebarToggle" class="vl-hamburger" aria-label="Toggle Navigation Menu" title="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="#aim" class="vl-brand" data-nav="aim">
+        <img src="assets/images/vlabs-logo.svg" alt="Virtual Labs Logo" class="vl-logo-img" />
+      </a>
+    </div>
+    <div class="vl-header-right">
+      <div class="vl-lab-badge">High Voltage Engineering Virtual Laboratory</div>
+    </div>
+  </header>
+
+  <!-- Signature Orange Accent Bar -->
+  <div class="vl-orange-bar"></div>
+
+  <!-- Breadcrumb Bar -->
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <span class="crumb-link">Electrical Engineering</span>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span class="crumb-link">High Voltage Engineering Lab</span>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span class="crumb-link">Experiments</span>
+    <span class="crumb-sep">&rsaquo;</span>
+    <span id="currentCrumb" class="crumb-active">Aim</span>
+  </nav>
+
+  <!-- Main Workspace Layout -->
+  <div class="vl-container">
+    <!-- Left Sidebar Navigation -->
+    <aside id="vlSidebar" class="vl-sidebar">
+      <ul class="vl-nav-list" role="navigation" aria-label="Experiment Sections">
+        <li><button class="vl-nav-btn active" data-section="aim">Aim</button></li>
+        <li><button class="vl-nav-btn" data-section="theory">Theory</button></li>
+        <li><button class="vl-nav-btn" data-section="pretest">Pretest</button></li>
+        <li><button class="vl-nav-btn" data-section="procedure">Procedure</button></li>
+        <li><button class="vl-nav-btn" data-section="simulation">Simulation</button></li>
+        <li><button class="vl-nav-btn" data-section="posttest">Posttest</button></li>
+        <li><button class="vl-nav-btn" data-section="references">References</button></li>
+        <li><button class="vl-nav-btn" data-section="feedback">Feedback</button></li>
+      </ul>
+      <div class="vl-sidebar-footer">
+        <div class="status-pill">
+          <span class="dot-online"></span> Client-Side Simulator Ready
+        </div>
+        <small>Standards: IEC 60156 / IS 6792 / IEC 60052</small>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="vl-main-content">
+      <div class="vl-experiment-header">
+        <h1 class="vl-experiment-title">Breakdown Testing of Transformer Oil Using a Virtual Sphere Gap</h1>
+      </div>
+
+      <!-- SECTION 1: AIM -->
+      <section id="section-aim" class="vl-section active">
+        <h2 class="vl-section-heading">Aim</h2>
+        <div class="vl-card">
+          <p class="lead-text">
+            To determine the power-frequency (50 Hz) AC dielectric breakdown voltage (BDV) and dielectric strength of transformer insulating oil under various contamination conditions (fresh, moisture-contaminated, and solid-impurity-contaminated) and to calibrate/compare high-voltage AC breakdown behavior using a standard sphere-gap assembly.
+          </p>
+        </div>
+
+        <h3 class="vl-sub-heading">Specific Learning Objectives</h3>
+        <div class="vl-grid-2">
+          <div class="vl-info-box">
+            <h4>1. Dielectric Breakdown Measurement</h4>
+            <p>Measure the RMS breakdown voltage (<em>V<sub>bd</sub></em> in kV) of transformer oil across adjustable gap spacings in a standard oil test cell in accordance with <strong>IEC 60156</strong> and <strong>IS 6792</strong> guidelines.</p>
+          </div>
+          <div class="vl-info-box">
+            <h4>2. Effect of Contamination on Oil Quality</h4>
+            <p>Analyze how dissolved/emulsified moisture (ppm) and suspended fibrous or carbon impurities drastically reduce the dielectric strength of mineral insulating oil.</p>
+          </div>
+          <div class="vl-info-box">
+            <h4>3. Sphere Gap Peak Voltage Calibration</h4>
+            <p>Understand the operation of a standard air sphere-gap voltmeter (<strong>IEC 60052</strong>) used in high-voltage laboratories to measure peak AC voltages (<em>V<sub>peak</sub></em>) and compare uniform-field air breakdown with liquid dielectric breakdown.</p>
+          </div>
+          <div class="vl-info-box">
+            <h4>4. Statistical BDV &amp; Field Stress Analysis</h4>
+            <p>Perform repeated breakdown trials, record observations in an automated lab log, compute mean breakdown voltage and electric field intensity (kV/mm), and visualize voltage-gap curves.</p>
+          </div>
+        </div>
+
+        <div class="vl-action-banner">
+          <span>Ready to explore the underlying high-voltage breakdown physics?</span>
+          <button class="vl-btn vl-btn-primary" data-goto="theory">Proceed to Theory &rarr;</button>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THEORY -->
+      <section id="section-theory" class="vl-section">
+        <h2 class="vl-section-heading">Theory</h2>
+
+        <div class="vl-card">
+          <h3>1. Role of Transformer Oil in High-Voltage Apparatus</h3>
+          <p>
+            Mineral transformer oil serves a dual engineering purpose in power transformers, circuit breakers, and high-voltage bushings: <strong>electrical insulation</strong> (suppressing corona and arcing between energized windings and the grounded tank) and <strong>thermal cooling</strong> (transferring core and copper losses via convection). Because insulating oil is subjected to intense electric stress, its dielectric breakdown voltage (BDV) is the primary diagnostic indicator of insulation health.
+          </p>
+        </div>
+
+        <div class="vl-card">
+          <h3>2. Experimental Test Setup Schematic</h3>
+          <p>
+            The high-voltage AC test circuit consists of a 230 V, 50 Hz mains supply feeding a continuously variable autotransformer (Variac), which energizes the primary winding of a high-voltage step-up testing transformer (0–100 kV). A series current-limiting resistor (<em>R<sub>limit</sub></em>) protects the transformer secondary and prevents excessive carbonization of the oil sample at the instant of sparkover.
+          </p>
+          <div class="vl-diagram-container">
+            <img src="assets/diagrams/hv-test-circuit.svg" alt="High Voltage AC Breakdown Test Circuit Schematic" class="vl-diagram-img" />
+            <p class="vl-caption">Figure 1: Schematic diagram of the High-Voltage AC Dielectric Breakdown Test Set.</p>
+          </div>
+        </div>
+
+        <div class="vl-card">
+          <h3>3. Distinction Between Air Sphere-Gap Measurement &amp; Oil BDV Testing</h3>
+          <p>
+            In high-voltage engineering, spherical electrodes appear in two related but distinct laboratory setups. Understanding their difference is essential for accurate laboratory practice:
+          </p>
+          <div class="table-responsive">
+            <table class="vl-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Air Sphere-Gap Assembly (IEC 60052)</th>
+                  <th>Transformer Oil BDV Test Cell (IEC 60156 / IS 6792)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Dielectric Medium</strong></td>
+                  <td>Atmospheric air (corrected for temperature <em>T</em> and pressure <em>P</em>)</td>
+                  <td>Liquid mineral/ester insulating oil inside a glass/polymer test vessel</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary Purpose</strong></td>
+                  <td><strong>Peak Voltage Measurement:</strong> Calibrates and verifies the peak value (<em>V<sub>peak</sub></em>) of high AC, DC, or impulse voltages</td>
+                  <td><strong>Dielectric Strength Assessment:</strong> Evaluates the insulating quality and contamination level of transformer oil</td>
+                </tr>
+                <tr>
+                  <td><strong>Electrode Geometry</strong></td>
+                  <td>Two identical metallic spheres (e.g., 25 mm, 50 mm, 100 mm, or 250 mm diameter)</td>
+                  <td>Standardized brass/stainless-steel spherical (12.5–13 mm) or VDE mushroom electrodes</td>
+                </tr>
+                <tr>
+                  <td><strong>Standard Gap Spacing</strong></td>
+                  <td>Variable (typically 2 mm up to 0.5 &times; Sphere Diameter for quasi-uniform field)</td>
+                  <td>Fixed at <strong>2.5 mm</strong> per IEC 60156 / IS 6792 (adjustable in virtual lab to study <em>E = V/d</em>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Breakdown Mechanism</strong></td>
+                  <td>Townsend avalanche &amp; Streamer discharge in gas (~30 kV<sub>peak</sub>/cm at NTP)</td>
+                  <td>Electronic avalanche, suspended particle alignment (bridge formation), and vapor bubble cavitation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="vl-card">
+          <h3>4. Mechanisms of Breakdown in Commercial Transformer Oil</h3>
+          <p>
+            While pure, degassed hydrocarbon liquids exhibit intrinsic dielectric strengths exceeding 100 kV/mm, commercial transformer oil breaks down at much lower stresses (typically 12–30 kV/mm) due to three physical mechanisms:
+          </p>
+          <ul class="vl-list">
+            <li><strong>Suspended Solid Particle Mechanism:</strong> Solid impurities (cellulose fibers, carbon dust) possess a higher relative permittivity (<em>&varepsilon;<sub>r</sub></em> &approx; 4–6) than mineral oil (<em>&varepsilon;<sub>r</sub></em> &approx; 2.2). Under a non-uniform electric field, dielectrophoretic forces pull particles into the high-field gap region, aligning them into a conducting bridge that initiates local thermal breakdown.</li>
+            <li><strong>Moisture &amp; Cavitation Bubble Mechanism:</strong> Dissolved or emulsified water droplets elongate along electric field lines into prolate spheroids. Local heating vaporizes water and low-boiling oil fractions into micro-bubbles. Since gas inside the bubble has a lower permittivity and much lower breakdown strength than liquid oil, ionization occurs inside the bubble and propagates across the gap.</li>
+            <li><strong>Electronic / Electrothermal Breakdown:</strong> At very high electric field intensities, field emission of electrons from cathode micro-asperities collides with oil molecules, multiplying charge carriers until a conductive plasma channel bridges the electrodes.</li>
+          </ul>
+        </div>
+
+        <div class="vl-card">
+          <h3>5. Governing Mathematical Equations</h3>
+          <div class="vl-formula-grid">
+            <div class="vl-formula-box">
+              <div class="formula-title">Average Electric Field / Dielectric Strength</div>
+              <div class="formula-eq">E<sub>bd</sub> = V<sub>bd(rms)</sub> / d &nbsp;&nbsp;(kV/mm)</div>
+              <p>Where <em>V<sub>bd(rms)</sub></em> is the RMS breakdown voltage in kV and <em>d</em> is the electrode gap spacing in mm.</p>
+            </div>
+            <div class="vl-formula-box">
+              <div class="formula-title">Peak vs. RMS AC Voltage</div>
+              <div class="formula-eq">V<sub>peak</sub> = &radic;2 &times; V<sub>rms</sub> &approx; 1.414 &times; V<sub>rms</sub></div>
+              <p>Sphere gaps respond to peak voltage <em>V<sub>peak</sub></em>, whereas digital panel voltmeters display RMS voltage <em>V<sub>rms</sub></em>.</p>
+            </div>
+            <div class="vl-formula-box">
+              <div class="formula-title">Air Density Correction Factor (&delta;)</div>
+              <div class="formula-eq">&delta; = (0.386 &times; P) / (273 + T)</div>
+              <p>For air sphere gaps at pressure <em>P</em> (mmHg) and temperature <em>T</em> (&deg;C), <em>V<sub>air</sub> = &delta; &times; V<sub>0</sub></em> (at 20&deg;C, 760 mmHg).</p>
+            </div>
+            <div class="vl-formula-box">
+              <div class="formula-title">Mean Breakdown Voltage (6 Trials)</div>
+              <div class="formula-eq">V<sub>avg</sub> = (1 / N) &sum;<sub>i=1..N</sub> V<sub>bd,i</sub></div>
+              <p>IEC 60156 specifies taking the arithmetic mean of 6 consecutive breakdown tests with 2-minute intervals.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="vl-action-banner">
+          <span>Test your conceptual understanding before running the simulation.</span>
+          <button class="vl-btn vl-btn-primary" data-goto="pretest">Take Pretest &rarr;</button>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRETEST -->
+      <section id="section-pretest" class="vl-section">
+        <h2 class="vl-section-heading">Pretest (10 Multiple Choice Questions)</h2>
+        <p class="vl-section-desc">Assess your readiness on high-voltage insulation, sphere gaps, and transformer oil testing prior to performing the virtual experiment.</p>
+        <div id="pretestContainer" class="vl-quiz-wrapper"></div>
+      </section>
+
+      <!-- SECTION 4: PROCEDURE -->
+      <section id="section-procedure" class="vl-section">
+        <h2 class="vl-section-heading">Procedure</h2>
+        <div class="vl-card">
+          <h3>Step-by-Step Virtual Laboratory Operating Procedure</h3>
+          <ol class="vl-steps-list">
+            <li>
+              <strong>Select Test Mode &amp; Medium:</strong> Navigate to the <strong>Simulation</strong> tab. Choose between <em>Transformer Oil Test Cell</em> (to evaluate liquid insulation) and <em>Air Sphere-Gap Calibration</em> (to observe air breakdown characteristics).
+            </li>
+            <li>
+              <strong>Choose Oil Sample Condition:</strong> In Oil Test Mode, select the sample condition from the control panel:
+              <ul>
+                <li><em>Fresh / Pure Transformer Oil</em> (Moisture &lt; 10 ppm, high dielectric strength ~24–28 kV/mm)</li>
+                <li><em>Moisture-Contaminated Oil</em> (Moisture ~35–50 ppm, reduced dielectric strength ~10–14 kV/mm)</li>
+                <li><em>Impurity-Contaminated Oil</em> (Suspended carbon/cellulose fibers, low dielectric strength ~6–9 kV/mm)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Adjust Electrode Gap Spacing (<em>d</em>):</strong> Set the gap distance between the two spherical electrodes using the gap slider (from <strong>1.0 mm</strong> to <strong>5.0 mm</strong>; standard IEC 60156 gap is <strong>2.5 mm</strong>). Observe the electrodes physically moving closer or farther apart in the test cell.
+            </li>
+            <li>
+              <strong>Energize the High-Voltage Supply:</strong> Click the <strong>START HV SUPPLY</strong> button to close the main circuit breaker. Observe the animated electric field lines forming between the HV electrode and grounded electrode.
+            </li>
+            <li>
+              <strong>Gradually Increase Applied Voltage:</strong> Use the <strong>Voltage Regulator (Variac) Slider</strong>, the <strong>+0.5 kV / +2.0 kV</strong> increment buttons, or enable <strong>Auto-Ramp (2 kV/s)</strong> per IEC 60156 to steadily raise the voltage across the electrodes.
+            </li>
+            <li>
+              <strong>Observe Pre-Breakdown &amp; Sparkover:</strong> Watch the digital kV voltmeter rise, contaminant particles/bubbles align in the field, and observe the bright electrical arc (spark) at the exact breakdown voltage (<em>V<sub>bd</sub></em>), where the HV supply automatically trips for safety.
+            </li>
+            <li>
+              <strong>Record &amp; Analyze Readings:</strong> Click <strong>Record Reading to Table</strong> (or allow auto-logging) to log each trial into the Observation Table. Repeat at least 3–6 trials per condition or across different gap distances to compute the <strong>Mean Breakdown Voltage</strong>, <strong>Dielectric Strength (kV/mm)</strong>, and plot the <strong>Breakdown Voltage vs. Gap Distance</strong> graph on the canvas.
+            </li>
+            <li>
+              <strong>Reset for Next Trial:</strong> Click <strong>RESET</strong> to clear the trip state and return the Variac to 0.0 kV before starting the next run.
+            </li>
+          </ol>
+        </div>
+
+        <div class="vl-warning-box">
+          <img src="assets/icons/hv-warning.svg" alt="High Voltage Safety Icon" />
+          <div>
+            <strong>High-Voltage Laboratory Safety Note:</strong> In a physical high-voltage laboratory, always ensure the test cell lid interlock is closed, the earth stick is discharged onto the HV electrode before handling the oil cup, and the Variac is returned to zero before re-energizing.
+          </div>
+        </div>
+
+        <div class="vl-action-banner">
+          <span>You are ready to operate the virtual high-voltage apparatus.</span>
+          <button class="vl-btn vl-btn-primary" data-goto="simulation">Launch Simulation &rarr;</button>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SIMULATION -->
+      <section id="section-simulation" class="vl-section">
+        <h2 class="vl-section-heading">Interactive Simulation &amp; Observation Console</h2>
+
+        <!-- Mode & Condition Info Banner -->
+        <div class="sim-top-notice" id="simModeBanner">
+          <strong>Active Mode:</strong> Transformer Oil BDV Test Cell (IEC 60156) — Observe how oil purity and gap spacing govern liquid dielectric breakdown.
+        </div>
+
+        <div class="sim-workspace">
+          <!-- Left / Top Visual Apparatus Canvas -->
+          <div class="sim-visual-panel">
+            <div class="sim-panel-header">
+              <span>Virtual High-Voltage Test Apparatus</span>
+              <span id="hvStatusBadge" class="hv-badge hv-off">HV SUPPLY: OFF (SAFE)</span>
+            </div>
+
+            <!-- Digital Metering & Status Strip -->
+            <div class="sim-meters-row">
+              <div class="digital-meter">
+                <span class="meter-label">APPLIED VOLTAGE (RMS)</span>
+                <span class="meter-value" id="meterRms">0.00 <small>kV</small></span>
+              </div>
+              <div class="digital-meter">
+                <span class="meter-label">PEAK VOLTAGE (V<sub>peak</sub>)</span>
+                <span class="meter-value meter-cyan" id="meterPeak">0.00 <small>kV</small></span>
+              </div>
+              <div class="digital-meter">
+                <span class="meter-label">ELECTRIC FIELD STRESS</span>
+                <span class="meter-value meter-amber" id="meterField">0.00 <small>kV/mm</small></span>
+              </div>
+              <div class="digital-meter">
+                <span class="meter-label">LAST BREAKDOWN (V<sub>bd</sub>)</span>
+                <span class="meter-value meter-red" id="meterBdv">--.-- <small>kV</small></span>
+              </div>
+            </div>
+
+            <!-- Interactive HTML5 Canvas for Apparatus, Electrodes, Field Lines & Spark -->
+            <div class="sim-canvas-wrapper">
+              <canvas id="hvLabCanvas" width="760" height="400"></canvas>
+            </div>
+
+            <div class="sim-legend-bar">
+              <span><i class="leg-dot leg-hv"></i> HV Electrode (+ / ~AC)</span>
+              <span><i class="leg-dot leg-gnd"></i> Grounded Electrode</span>
+              <span><i class="leg-dot leg-field"></i> Electric Field Lines</span>
+              <span><i class="leg-dot leg-spark"></i> Breakdown Arc</span>
+              <span id="simPhysicsHint" class="sim-hint-text">Target Breakdown Range: ~60.0 – 66.0 kV @ 2.5 mm</span>
+            </div>
+          </div>
+
+          <!-- Right Control Desk -->
+          <div class="sim-control-panel">
+            <div class="sim-panel-header">
+              <span>HV Control Desk</span>
+              <span class="freq-tag">50 Hz AC</span>
+            </div>
+
+            <!-- 1. Test Model Selection -->
+            <div class="ctrl-group">
+              <label for="testModelSelect" class="ctrl-label">1. Test Setup Model</label>
+              <select id="testModelSelect" class="vl-select">
+                <option value="oil">Transformer Oil Test Cell (Liquid Dielectric)</option>
+                <option value="air">Air Sphere-Gap Assembly (Peak Voltage Calibration)</option>
+              </select>
+            </div>
+
+            <!-- 2. Oil Condition / Sphere Diameter -->
+            <div class="ctrl-group" id="oilConditionGroup">
+              <label for="oilConditionSelect" class="ctrl-label">2. Transformer Oil Sample Condition</label>
+              <select id="oilConditionSelect" class="vl-select">
+                <option value="fresh">Fresh / Pure Transformer Oil (&lt; 10 ppm H₂O)</option>
+                <option value="moisture">Moisture-Contaminated Oil (~45 ppm H₂O)</option>
+                <option value="impurity">Impurity-Contaminated Oil (Carbon &amp; Fibers)</option>
+              </select>
+              <small id="oilSpecNote" class="ctrl-note">Nominal Dielectric Strength: ~25.5 kV/mm (IEC 60156 Pass)</small>
+            </div>
+
+            <div class="ctrl-group hidden" id="airSphereGroup">
+              <label for="sphereDiaSelect" class="ctrl-label">2. Air Sphere Diameter (D)</label>
+              <select id="sphereDiaSelect" class="vl-select">
+                <option value="25">25 mm Standard Copper Spheres</option>
+                <option value="50" selected>50 mm Standard Copper Spheres</option>
+                <option value="100">100 mm Standard Copper Spheres</option>
+              </select>
+              <small id="airSpecNote" class="ctrl-note">NTP (20°C, 760 mmHg): Air breakdown ~3.0 kV<sub>peak</sub>/mm</small>
+            </div>
+
+            <!-- 3. Adjustable Sphere Gap -->
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <label for="gapSlider" class="ctrl-label">3. Sphere Gap Spacing (d)</label>
+                <span id="gapDisplay" class="ctrl-val-badge">2.5 mm</span>
+              </div>
+              <input type="range" id="gapSlider" min="1.0" max="5.0" step="0.5" value="2.5" class="vl-slider" />
+              <div class="slider-ticks">
+                <span>1.0 mm</span>
+                <span>2.5 mm (IEC)</span>
+                <span>5.0 mm</span>
+              </div>
+            </div>
+
+            <!-- 4. Power Buttons: Start, Stop, Reset -->
+            <div class="ctrl-group">
+              <label class="ctrl-label">4. HV Supply Interlock &amp; Control</label>
+              <div class="btn-row-3">
+                <button id="btnStartHv" class="vl-btn vl-btn-success">START</button>
+                <button id="btnStopHv" class="vl-btn vl-btn-warning" disabled>STOP</button>
+                <button id="btnResetHv" class="vl-btn vl-btn-secondary">RESET</button>
+              </div>
+            </div>
+
+            <!-- 5. Voltage Regulator (Variac) -->
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <label for="voltageSlider" class="ctrl-label">5. Variac Voltage Regulator (kV RMS)</label>
+                <span id="voltagePctDisplay" class="ctrl-val-badge">0%</span>
+              </div>
+              <input type="range" id="voltageSlider" min="0" max="100" step="0.2" value="0" class="vl-slider" disabled />
+              <div class="btn-row-4">
+                <button id="btnVoltDown2" class="vl-btn vl-btn-outline" disabled>-2 kV</button>
+                <button id="btnVoltDown05" class="vl-btn vl-btn-outline" disabled>-0.5 kV</button>
+                <button id="btnVoltUp05" class="vl-btn vl-btn-outline" disabled>+0.5 kV</button>
+                <button id="btnVoltUp2" class="vl-btn vl-btn-outline" disabled>+2 kV</button>
+              </div>
+              <button id="btnAutoRamp" class="vl-btn vl-btn-primary full-width mt-8" disabled>
+                Auto-Ramp Voltage (2.0 kV/s)
+              </button>
+            </div>
+
+            <!-- 6. Record Trial Button -->
+            <div class="ctrl-group">
+              <button id="btnRecordTrial" class="vl-btn vl-btn-accent full-width" disabled>
+                + Record Breakdown Reading to Table
+              </button>
+              <label class="checkbox-inline mt-6">
+                <input type="checkbox" id="chkAutoRecord" checked />
+                <span>Auto-record breakdown event to Observation Table</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational Comparison Callout inside Simulation -->
+        <div class="vl-card mt-20">
+          <h3>Understanding the Two Models in This Simulator</h3>
+          <p>
+            <strong>1. Transformer Oil Test Cell Model:</strong> Simulates a liquid dielectric cell per <strong>IEC 60156</strong>. Breakdown voltage depends strongly on oil purity (Fresh ~25.5 kV/mm, Moisture-contaminated ~11.8 kV/mm, Impurity-contaminated ~7.5 kV/mm) and exhibits slight statistical scatter (&plusmn;4%) across consecutive trials due to micro-particle and bubble dynamics.<br />
+            <strong>2. Air Sphere-Gap Calibration Model:</strong> Simulates an open-air sphere gap per <strong>IEC 60052</strong>. Air has a lower dielectric strength (~2.12 kV<sub>rms</sub>/mm or ~3.0 kV<sub>peak</sub>/mm at NTP) than clean transformer oil, so for the same 2.5 mm gap, air breaks down near <strong>7.5–8.0 kV<sub>rms</sub></strong> whereas fresh transformer oil withstands over <strong>60 kV<sub>rms</sub></strong>.
+          </p>
+        </div>
+
+        <!-- Observation Table & Dynamic Graphs Section -->
+        <div class="vl-card mt-20">
+          <div class="obs-header-bar">
+            <div>
+              <h3>Observation Table &amp; Statistical Analysis</h3>
+              <p class="muted-small">Recorded breakdown trials are automatically evaluated for Dielectric Strength (E = V<sub>bd</sub> / d) and Condition-Wise Mean BDV.</p>
+            </div>
+            <div class="obs-actions">
+              <button id="btnLoadSampleData" class="vl-btn vl-btn-outline">Load Sample Dataset</button>
+              <button id="btnExportCsv" class="vl-btn vl-btn-outline">Export CSV</button>
+              <button id="btnClearObs" class="vl-btn vl-btn-danger">Clear Table</button>
+            </div>
+          </div>
+
+          <!-- Summary Metric Cards -->
+          <div class="obs-summary-grid">
+            <div class="obs-stat-card">
+              <span class="stat-title">Total Trials Recorded</span>
+              <span class="stat-val" id="statTotalTrials">0</span>
+            </div>
+            <div class="obs-stat-card">
+              <span class="stat-title">Overall Mean BDV (V<sub>avg</sub>)</span>
+              <span class="stat-val" id="statMeanBdv">0.00 kV</span>
+            </div>
+            <div class="obs-stat-card">
+              <span class="stat-title">Mean Dielectric Strength</span>
+              <span class="stat-val" id="statMeanStrength">0.00 kV/mm</span>
+            </div>
+            <div class="obs-stat-card">
+              <span class="stat-title">IEC 60156 Oil Status (@ 2.5mm)</span>
+              <span class="stat-val" id="statIecStatus">Awaiting Data</span>
+            </div>
+          </div>
+
+          <!-- Interactive Observation Table -->
+          <div class="table-responsive mt-14">
+            <table class="vl-table" id="observationTable">
+              <thead>
+                <tr>
+                  <th>Trial #</th>
+                  <th>Test Medium / Condition</th>
+                  <th>Gap Spacing <em>d</em> (mm)</th>
+                  <th>Breakdown Voltage <em>V<sub>bd</sub></em> (kV RMS)</th>
+                  <th>Peak Voltage <em>V<sub>peak</sub></em> (kV)</th>
+                  <th>Dielectric Strength <em>E = V/d</em> (kV/mm)</th>
+                  <th>Condition Avg BDV (kV)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="observationTbody">
+                <tr class="empty-row">
+                  <td colspan="8">No breakdown trials recorded yet. Run the simulation above or click <strong>Load Sample Dataset</strong> to populate observations.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dynamic Canvas Charts -->
+        <div class="vl-grid-2 mt-20">
+          <div class="vl-card">
+            <h3>Graph 1: Breakdown Voltage (kV) vs. Gap Spacing (mm)</h3>
+            <p class="muted-small">Plots recorded breakdown voltage across electrode gap distances for each test condition.</p>
+            <canvas id="chartBdvVsGap" width="520" height="300" class="chart-canvas"></canvas>
+          </div>
+          <div class="vl-card">
+            <h3>Graph 2: Mean Dielectric Strength Comparison (kV/mm)</h3>
+            <p class="muted-small">Compares average dielectric strength across Fresh Oil, Moisture Oil, Impurity Oil, and Air Sphere Gap.</p>
+            <canvas id="chartConditionBar" width="520" height="300" class="chart-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: POSTTEST -->
+      <section id="section-posttest" class="vl-section">
+        <h2 class="vl-section-heading">Posttest (10 Multiple Choice Questions)</h2>
+        <p class="vl-section-desc">Evaluate your analytical mastery after completing the transformer oil breakdown simulation and analyzing the observation graphs.</p>
+        <div id="posttestContainer" class="vl-quiz-wrapper"></div>
+      </section>
+
+      <!-- SECTION 7: REFERENCES -->
+      <section id="section-references" class="vl-section">
+        <h2 class="vl-section-heading">References &amp; International Standards</h2>
+        <div class="vl-card">
+          <h3>1. International &amp; National Testing Standards</h3>
+          <ul class="vl-ref-list">
+            <li>
+              <strong>IEC 60156:2018</strong> — <em>Insulating liquids — Determination of the breakdown voltage at power frequency — Test method</em>. International Electrotechnical Commission (IEC), Geneva.
+            </li>
+            <li>
+              <strong>IS 6792:1992 (Reaffirmed)</strong> — <em>Method for Determination of Electric Strength of Insulating Oils</em>. Bureau of Indian Standards (BIS), New Delhi.
+            </li>
+            <li>
+              <strong>IEC 60052:2002</strong> — <em>Voltage measurement by means of standard air gaps</em>. International Electrotechnical Commission (IEC), Geneva.
+            </li>
+            <li>
+              <strong>ASTM D1816 / ASTM D877</strong> — <em>Standard Test Method for Dielectric Breakdown Voltage of Insulating Liquids Using VDE Electrodes / Disk Electrodes</em>. ASTM International.
+            </li>
+          </ul>
+        </div>
+
+        <div class="vl-card">
+          <h3>2. Textbooks &amp; Engineering Literature</h3>
+          <ul class="vl-ref-list">
+            <li>
+              <strong>M. S. Naidu &amp; V. Kamaraju</strong>, <em>High Voltage Engineering</em>, 5th Edition, McGraw Hill Education, Chapter 4 (Breakdown in Liquid Dielectrics) &amp; Chapter 7 (Measurement of High Voltages and Currents).
+            </li>
+            <li>
+              <strong>E. Kuffel, W. S. Zaengl, &amp; J. Kuffel</strong>, <em>High Voltage Engineering: Fundamentals</em>, 2nd Edition, Newnes / Elsevier, Chapter 2 (Measurement of High Voltages) &amp; Chapter 6 (Liquid Dielectrics).
+            </li>
+            <li>
+              <strong>C. L. Wadhwa</strong>, <em>High Voltage Engineering</em>, New Age International Publishers, Chapter 3 (Conduction and Breakdown in Liquids) &amp; Chapter 6 (High Voltage Measurements).
+            </li>
+            <li>
+              <strong>Virtual Labs Portal (MoE, Govt. of India)</strong> — <em>High Voltage Engineering &amp; Fluid Mechanics Virtual Laboratories</em>: <a href="https://fm-iitk.vlabs.ac.in/List%20of%20experiments.html" target="_blank" rel="noopener noreferrer">https://fm-iitk.vlabs.ac.in/List%20of%20experiments.html</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 8: FEEDBACK -->
+      <section id="section-feedback" class="vl-section">
+        <h2 class="vl-section-heading">Student &amp; Faculty Feedback</h2>
+        <div class="vl-card">
+          <p class="vl-section-desc">
+            Please share your experience with the <strong>Breakdown Testing of Transformer Oil Using a Virtual Sphere Gap</strong> laboratory module. Your feedback helps improve simulation accuracy and educational clarity.
+          </p>
+          <div id="feedbackContainer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="vl-footer">
+    <div>Virtual Labs — High Voltage Engineering Virtual Laboratory | Developed with Pure HTML5, CSS3 &amp; Vanilla JavaScript</div>
+    <div>Designed in alignment with MoE Virtual Labs UI Standards</div>
+  </footer>
+
+  <!-- Modular Vanilla JavaScript Files -->
+  <script src="js/observations.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/pretest.js"></script>
+  <script src="js/posttest.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
